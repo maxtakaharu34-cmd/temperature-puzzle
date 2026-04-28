@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 
 // ============================================================
-// 🧊 Temperature Puzzle — 凍結・溶解を使って進むパズルアクション
+// 🧊 温度パズル — 凍結・溶解を使って進むパズルアクション
 // ============================================================
 
 const TILE = 32;
@@ -302,7 +302,7 @@ export default function TemperaturePuzzle() {
       if (tickRef.current % 10 === 0) setEnergy(Math.floor(energyRef.current));
     }
 
-    // Movement
+    // 移動ment
     if (keys.has("arrowleft") || keys.has("a")) { p.vx = -SPEED; p.facingRight = false; }
     else if (keys.has("arrowright") || keys.has("d")) { p.vx = SPEED; p.facingRight = true; }
     else p.vx *= 0.7;
@@ -634,10 +634,10 @@ export default function TemperaturePuzzle() {
     if (gameState === "menu") {
       ctx.font = "bold 36px monospace";
       ctx.fillStyle = "#0af";
-      ctx.fillText("🧊 Temperature Puzzle", W / 2, H / 2 - 60);
+      ctx.fillText("🧊 温度パズル", W / 2, H / 2 - 60);
       ctx.font = "14px monospace";
       ctx.fillStyle = "#aaa";
-      ctx.fillText("Arrow/WASD: Move | Space: Jump", W / 2, H / 2 - 10);
+      ctx.fillText("Arrow/WASD: 移動 | Space: ジャンプ", W / 2, H / 2 - 10);
       ctx.fillText("Q: Freeze mode | E: Heat mode | F: Cast", W / 2, H / 2 + 12);
       ctx.fillStyle = "#0af";
       ctx.fillText("❄ Freeze water → ice (walkable)", W / 2, H / 2 + 42);
@@ -665,7 +665,7 @@ export default function TemperaturePuzzle() {
 
   return (
     <div style={{ background: "#050810", minHeight: "100vh", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: 16, fontFamily: "monospace", color: "#eee" }}>
-      <h1 style={{ margin: "0 0 8px", fontSize: 24, color: "#0af" }}>🧊 Temperature Puzzle</h1>
+      <h1 style={{ margin: "0 0 8px", fontSize: 24, color: "#0af" }}>🧊 温度パズル</h1>
       <canvas ref={canvasRef} width={W} height={H} onClick={handleClick}
         style={{ border: "2px solid #1a2a4a", borderRadius: 8, cursor: "pointer", maxWidth: "100%", touchAction: "none" }} />
       {gameState === "playing" && (
@@ -685,7 +685,7 @@ export default function TemperaturePuzzle() {
         </div>
       )}
       <div style={{ fontSize: 11, color: "#555", marginTop: 6 }}>
-        WASD/Arrow: Move | Space: Jump | Q: Freeze | E: Heat | F: Cast ability
+        WASD/Arrow: 移動 | Space: ジャンプ | Q: Freeze | E: Heat | F: Cast ability
       </div>
     </div>
   );
